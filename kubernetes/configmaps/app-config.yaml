@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: social-media
+data:
+  NODE_ENV: "production"
+  AUTH_SERVICE_URL: "http://auth-service:4001"
+  USER_SERVICE_URL: "http://user-service:4002"
+  POST_SERVICE_URL: "http://post-service:4003"
+  NOTIFICATION_SERVICE_URL: "http://notification-service:4004"
+  MONGODB_URI: "mongodb://mongodb-service:27017"
+  REDIS_URL: "redis://redis-service:6379"
+  RABBITMQ_URL: "amqp://rabbitmq-service:5672"
+  CORS_ORIGIN: "http://localhost:3000"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongodb-config
+  namespace: social-media
+data:
+  mongodb.conf: |
+    storage:
+      dbPath: /data/db
+    net:
+      port: 27017
+      bindIp: 0.0.0.0

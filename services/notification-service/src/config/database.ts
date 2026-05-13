@@ -1,0 +1,18 @@
+import mongoose from 'mongoose';
+import { config } from './index';
+import { logger } from '../utils/logger';
+
+export async function connectDatabase(): Promise<void> {
+  try {
+    await mongoose.connect(config.mongodbUri, {
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 45000,
+    });
+    logger.info('Connected to MongoDB');
+    mongoose.connection.on('error', (err) => logger.error('MongoDB error:', err));
+  } catch (error) {
+    logger.error('Failed to connect to MongoDB:', error);
+    process.exit(1);
+  }
+}

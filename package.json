@@ -1,0 +1,36 @@
+{
+  "name": "social-media-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise-grade social media platform with microservices architecture",
+  "scripts": {
+    "dev": "docker-compose up --build",
+    "dev:services": "concurrently \"npm run dev:auth\" \"npm run dev:user\" \"npm run dev:post\" \"npm run dev:notification\" \"npm run dev:gateway\"",
+    "dev:auth": "cd services/auth-service && npm run dev",
+    "dev:user": "cd services/user-service && npm run dev",
+    "dev:post": "cd services/post-service && npm run dev",
+    "dev:notification": "cd services/notification-service && npm run dev",
+    "dev:gateway": "cd services/api-gateway && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "test": "npm run test:services && npm run test:frontend",
+    "test:services": "concurrently \"npm run test:auth\" \"npm run test:user\" \"npm run test:post\" \"npm run test:notification\" \"npm run test:gateway\"",
+    "test:auth": "cd services/auth-service && npm test",
+    "test:user": "cd services/user-service && npm test",
+    "test:post": "cd services/post-service && npm test",
+    "test:notification": "cd services/notification-service && npm test",
+    "test:gateway": "cd services/api-gateway && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "test:e2e": "cd frontend && npm run test:e2e",
+    "lint": "concurrently \"npm run lint:services\" \"npm run lint:frontend\"",
+    "lint:services": "concurrently \"cd services/auth-service && npm run lint\" \"cd services/user-service && npm run lint\" \"cd services/post-service && npm run lint\" \"cd services/notification-service && npm run lint\" \"cd services/api-gateway && npm run lint\"",
+    "lint:frontend": "cd frontend && npm run lint",
+    "build": "npm run build:services && npm run build:frontend",
+    "build:services": "concurrently \"cd services/auth-service && npm run build\" \"cd services/user-service && npm run build\" \"cd services/post-service && npm run build\" \"cd services/notification-service && npm run build\" \"cd services/api-gateway && npm run build\"",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "docker-compose up",
+    "deploy": "kubectl apply -f kubernetes/"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
